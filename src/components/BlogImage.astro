@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata | string;
+  alt: string;
+  title?: string;
+}
+
+const { src, alt, title } = Astro.props;
+
+const isImportedImage = typeof src === 'object' && 'src' in src;
+
+// Like the old Gatsby figures: cap each figure at the width where the photo is 80vh tall,
+// so tall photos don't overflow the screen, and the caption wraps to the photo's width.
+const aspect = isImportedImage ? src.width / src.height : undefined;
+const maxWidth = aspect
+  ? `clamp(200px, calc(${aspect} * 80vh), 1200px)`
+  : '1200px';
+---
+
+<figure class="blog-image" style={`--blog-image-max-width: ${maxWidth};`}>
+  {isImportedImage ? (
+    <Image
+      class="blog-image__img"
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      sizes="(max-width: 520px) 100vw, (max-width: 890px) 90vw, (max-width: 1200px) 80vw, 1200px"
+      widths={[200, 340, 520, 890, 1200]}
+      formats={['avif', 'webp']}
+    />
+  ) : (
+    <img
+      class="blog-image__img"
+      src={src as string}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+    />
+  )}
+  {title && <figcaption>{title}</figcaption>}
+</figure>

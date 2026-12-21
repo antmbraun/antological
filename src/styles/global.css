@@ -175,7 +175,7 @@ ol {
   margin-right: var(--spacing-0);
   margin-bottom: var(--spacing-8);
   list-style-position: outside;
-  @apply list-disc pl-5 
+  @apply list-disc pl-5;
 }
 
 ul li,
@@ -240,7 +240,6 @@ a:focus {
 }
 
 /* Custom classes */
-
 
 .global-wrapper {
   max-width: var(--maxWidth-wrapper);
@@ -308,6 +307,7 @@ a:focus {
 .bio {
   display: flex;
   margin-bottom: var(--spacing-16);
+  align-items: center;
 }
 
 .bio p {
@@ -334,10 +334,12 @@ a:focus {
   margin: var(--spacing-0);
 }
 
-.gatsby-highlight {
+pre {
   margin-bottom: var(--spacing-8);
 }
-.gatsby-resp-image-figcaption {
+
+.gatsby-resp-image-figcaption,
+figcaption {
   font-size: var(--fontSize-1);
   font-style: italic;
 }
@@ -360,3 +362,4 @@ select {
   padding: var(--spacing-1);
   border-radius: 3px;
 }
+

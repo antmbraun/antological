@@ -3,36 +3,66 @@
   width: calc(100vw - 40px);
   margin-left: 20px;
   justify-content: flex-end;
+}
 
-  @media screen and (min-width: 768px) {
+@media screen and (min-width: 768px) {
+  .img-row {
     margin-right: 0;
     width: 100%;
   }
+}
 
-  figure {
-    display: flex;
-    gap: 4vw;
-    overflow-x: scroll;
-    margin-left: -20px;
+.img-row > figure {
+  display: flex;
+  gap: 4vw;
+  overflow-x: scroll;
+  margin-left: -20px;
+}
 
-    @media screen and (min-width: 768px) {
-      justify-content: center;
-    }
-
-    >* {
-      flex-basis: 50%;
-      min-width: 300px;
-    }
-
-    >*:last-child {
-      margin-right: 20px !important;
-    }
-
+@media screen and (min-width: 768px) {
+  .img-row > figure {
+    justify-content: center;
   }
+}
 
-  figcaption {
-    display: block;
-    font-style: italic;
-    text-align: center;
-  }
+.img-row > figure > * {
+  flex-basis: 50%;
+  min-width: 300px;
+}
+
+.img-row > figure > *:last-child {
+  margin-right: 20px !important;
+}
+
+.img-row figcaption {
+  display: block;
+  font-style: italic;
+  text-align: center;
+}
+
+
+/* Single blog images (BlogImage). */
+.blog-image {
+  max-width: var(--blog-image-max-width, 1200px);
+  margin: 2rem auto;
+}
+
+.blog-image__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.blog-image figcaption {
+  font-size: 0.833rem;
+  font-style: italic;
+  text-align: center;
+  margin-top: 0.5rem;
+  color: var(--color-text-light);
+}
+
+/* Inside an image row, the row sets the width: photos share it equally. */
+.img-row .blog-image {
+  max-width: none;
+  margin: 0;
 }
