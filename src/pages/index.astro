@@ -1,0 +1,52 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Bio from '../components/Bio.astro';
+import FilterClient from '../components/FilterClient';
+import { getPosts } from '../utils/getPosts';
+
+const posts = await getPosts();
+const initialTag = Astro.url.searchParams.get('tag')?.replace(/-/g, ' ') || '';
+
+const postsForClient = posts.map(p => ({ data: p.data }));
+---
+
+<MainLayout title="All posts">
+  <Bio />
+  <FilterClient client:load posts={postsForClient} initialTag={initialTag} />
+  <ol style="list-style: none">
+    {posts.map((post) => {
+      const title = post.data.title || post.slug;
+      const date = new Date(post.data.date).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        timeZone: 'UTC',
+      });
+      
+      return (
+        <li key={post.slug}>
+          <article
+            class="post-list-item"
+            itemScope
+            itemType="http://schema.org/Article"
+            data-tags={post.data.tags?.join(',') || ''}
+          >
+            <header>
+              <h2>
+                <a href={`/${post.slug.replace(/\/[^/]+$/, '')}`} itemProp="url">
+                  <span itemProp="headline">{title}</span>
+                </a>
+              </h2>
+              <small>{date}</small>
+            </header>
+            <section>
+              <p itemProp="description">
+                {post.data.description || ''}
+              </p>
+            </section>
+          </article>
+        </li>
+      );
+    })}
+  </ol>
+</MainLayout>

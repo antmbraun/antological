@@ -1,0 +1,98 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Bio from '../components/Bio.astro';
+import Disqus from '../components/Disqus';
+import { getPosts } from '../utils/getPosts';
+import { SITE } from '../config';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => {
+    // Convert slug from "adventures/climbing-illimani/climbing-illimani" to "adventures/climbing-illimani"
+    const urlSlug = post.slug.replace(/\/[^/]+$/, '');
+    return {
+      params: { slug: urlSlug },
+      props: { post, urlSlug },
+    };
+  });
+}
+
+const { post, urlSlug } = Astro.props;
+const posts = await getPosts();
+const currentIndex = posts.findIndex(p => p.slug === post.slug);
+const previous = currentIndex > 0 ? posts[currentIndex - 1] : null;
+const next = currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
+
+const date = new Date(post.data.date).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+// Render the markdown content with BlogImage component
+import BlogImage from '../components/BlogImage.astro';
+const { Content } = await post.render();
+
+// Featured image (og:image) lives next to the post's other images in src/assets/blog/<category>/<post>/.
+const assetImages = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/blog/**/*.{jpeg,jpg,png,webp}',
+  { eager: true }
+);
+let featuredImage = undefined;
+if (post.data.featuredImage) {
+  const dir = post.slug.split('/').slice(0, -1).join('/');
+  const key = `/src/assets/blog/${dir}/${post.data.featuredImage.replace('./', '')}`;
+  featuredImage = assetImages[key]?.default.src;
+}
+---
+
+<MainLayout 
+  title={post.data.title} 
+  description={post.data.description}
+  featuredImage={featuredImage}
+  url={`/${urlSlug}`}
+>
+  <article
+    class="blog-post"
+    itemScope
+    itemType="http://schema.org/Article"
+  >
+    <header>
+      <h1 itemProp="headline">{post.data.title}</h1>
+      <p>{date}</p>
+    </header>
+    <section itemProp="articleBody">
+      <Content components={{ BlogImage }} />
+    </section>
+    <hr />
+    <footer>
+      <Bio />
+    </footer>
+  </article>
+  <nav class="blog-post-nav">
+    <ul style="display: flex; flex-wrap: wrap; justify-content: space-between; list-style: none; padding: 0;">
+      <li>
+        {previous && (
+          <a href={`/${previous.slug.replace(/\/[^/]+$/, '')}`} rel="prev">
+            ← {previous.data.title}
+          </a>
+        )}
+      </li>
+      <li>
+        {next && (
+          <a href={`/${next.slug.replace(/\/[^/]+$/, '')}`} rel="next">
+            {next.data.title} →
+          </a>
+        )}
+      </li>
+    </ul>
+  </nav>
+  <Disqus 
+    client:load
+    url={`${SITE.siteUrl}/${urlSlug}`}
+    identifier={post.slug}
+    title={post.data.title}
+  />
+</MainLayout>
+

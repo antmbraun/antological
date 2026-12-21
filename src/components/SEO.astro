@@ -1,0 +1,40 @@
+---
+import { SITE } from '../config';
+import defaultOgImage from '../images/antological_meta.jpeg';
+
+interface Props {
+  title: string;
+  description?: string;
+  featuredImage?: string;
+  url?: string;
+}
+
+const { title, description = SITE.description, featuredImage, url = '' } = Astro.props;
+
+const metaDescription = description || SITE.description;
+const fullTitle = `${title} | ${SITE.title}`;
+
+function constructUrl(baseUrl: string, path: string): string {
+  if (baseUrl === "" || path === "") return "";
+  return `${baseUrl}${path}`;
+}
+
+const imagePath = constructUrl(
+  SITE.siteUrl,
+  featuredImage ?? defaultOgImage.src
+);
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={metaDescription} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={metaDescription} />
+<meta property="og:type" content="website" />
+<meta property="og:image" content={imagePath} />
+<meta property="og:url" content={url ? constructUrl(SITE.siteUrl, url) : SITE.siteUrl} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={metaDescription} />
+<meta name="twitter:image" content={imagePath} />
+<slot />
+

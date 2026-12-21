@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import profilePic from '../images/profile-pic.jpeg';
+---
+
+<div class="bio">
+  <Image
+    class="bio-avatar"
+    src={profilePic}
+    width={50}
+    height={50}
+    densities={[1, 2]}
+    alt="Anthony Braun"
+  />
+  <p>
+    Anthony (Ant) Braun is a <a href="https://www.linkedin.com/in/anthonybraun/">software engineer at Mindbody</a> and an <a href="https://www.instagram.com/antventurz">adventurer</a> based in Washington, DC. <a href="mailto:antmbraun@gmail.com">Email him</a>.
+  </p>
+</div>
+

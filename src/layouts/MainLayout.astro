@@ -1,0 +1,42 @@
+---
+import Layout from '../components/Layout.astro';
+import SEO from '../components/SEO.astro';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+import { SITE } from '../config';
+// Import fonts
+import '@fontsource-variable/montserrat';
+import '@fontsource/merriweather';
+
+interface Props {
+  title?: string;
+  description?: string;
+  featuredImage?: string;
+  url?: string;
+}
+
+const { title, description, featuredImage, url } = Astro.props;
+const isRootPath = Astro.url.pathname === '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <GoogleAnalytics />
+    <SEO title={title || SITE.title} description={description} featuredImage={featuredImage} url={url} />
+  </head>
+  <body>
+    <Layout title={SITE.title} isRootPath={isRootPath}>
+      <slot />
+    </Layout>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/normalize.css';
+  @import '../styles/global.css';
+  @import '../styles/components.css';
+</style>
+

@@ -1,0 +1,29 @@
+---
+import { SITE } from '../config';
+
+interface Props {
+  title?: string;
+  isRootPath?: boolean;
+}
+
+const { title = SITE.title, isRootPath = false } = Astro.props;
+---
+
+<div class="global-wrapper" data-is-root-path={isRootPath}>
+  <header class="global-header">
+    {isRootPath ? (
+      <h1 class="main-heading">
+        <a href="/">{title}</a>
+      </h1>
+    ) : (
+      <a class="header-link-home" href="/">
+        {title}
+      </a>
+    )}
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer></footer>
+</div>
+
