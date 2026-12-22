@@ -4,3 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# The résumé lives in the antmbraun.github.io repo; serve it here too.
+[[redirects]]
+  from = "/resume/*"
+  to = "https://antmbraun.github.io/resume/:splat"
+  status = 200
+  force = true
