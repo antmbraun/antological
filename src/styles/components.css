@@ -47,6 +47,16 @@
   margin: 2rem auto;
 }
 
+.blog-image__link {
+  display: block;
+  cursor: zoom-in;
+}
+
+.blog-image__link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
 .blog-image__img {
   display: block;
   width: 100%;

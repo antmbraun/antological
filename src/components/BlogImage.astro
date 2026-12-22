@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 
 interface Props {
   src: ImageMetadata | string;
@@ -17,28 +17,48 @@ const aspect = isImportedImage ? src.width / src.height : undefined;
 const maxWidth = aspect
   ? `clamp(200px, calc(${aspect} * 80vh), 1200px)`
   : '1200px';
+
+// Widths to offer, up to 2x the 1200px display cap for high-density screens.
+// Never upscale past the original.
+const widths = isImportedImage
+  ? [320, 640, 960, 1280, 1600, 2000, 2400].filter((w) => w < src.width).concat(Math.min(src.width, 2400))
+  : [];
+
+// "auto" lets supporting browsers pick from the laid-out width (works because the
+// image is lazy). Others fall back to the figure's real width: the screen minus the
+// page padding, capped at 80vh tall and 1200px wide.
+const sizes = aspect
+  ? `auto, min(calc(100vw - 40px), ${(aspect * 80).toFixed(2)}vh, 1200px)`
+  : undefined;
+
+// The linked version: large and high quality, without shipping the multi-MB original.
+const full = isImportedImage
+  ? await getImage({ src, width: Math.min(src.width, 3200), format: 'webp', quality: 90 })
+  : undefined;
+const fullHref = full ? full.src : (src as string);
 ---
 
 <figure class="blog-image" style={`--blog-image-max-width: ${maxWidth};`}>
-  {isImportedImage ? (
-    <Image
-      class="blog-image__img"
-      src={src}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      sizes="(max-width: 520px) 100vw, (max-width: 890px) 90vw, (max-width: 1200px) 80vw, 1200px"
-      widths={[200, 340, 520, 890, 1200]}
-      formats={['avif', 'webp']}
-    />
-  ) : (
-    <img
-      class="blog-image__img"
-      src={src as string}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-    />
-  )}
+  <a class="blog-image__link" href={fullHref} target="_blank" rel="noopener" title="Open full size in a new tab">
+    {isImportedImage ? (
+      <Image
+        class="blog-image__img"
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        widths={[...new Set(widths)]}
+        sizes={sizes}
+      />
+    ) : (
+      <img
+        class="blog-image__img"
+        src={src as string}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+      />
+    )}
+  </a>
   {title && <figcaption>{title}</figcaption>}
 </figure>
