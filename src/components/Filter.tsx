@@ -23,17 +23,25 @@ const Filter: React.FC<FilterProps> = ({ posts, onTagSelect, selectedTag }) => {
     } else {
       return allTags;
     }
-  }, []))];
+  }, []))].sort((a, b) => a.localeCompare(b));
 
   return (
-    <select value={selectedTag} onChange={handleTagChange}>
-      <option value="">select a category</option>
-      {tags.map((tag, index) => (
-        <option key={index} value={tag}>
-          {tag}
-        </option>
-      ))}
-    </select>
+    <div className="tag-filter">
+      <label htmlFor="tag-filter">Filter</label>
+      <select
+        id="tag-filter"
+        value={selectedTag}
+        onChange={handleTagChange}
+        className={selectedTag ? 'has-value' : undefined}
+      >
+        <option value="">All categories</option>
+        {tags.map((tag) => (
+          <option key={tag} value={tag}>
+            {tag}
+          </option>
+        ))}
+      </select>
+    </div>
   );
 };
 

@@ -23,6 +23,15 @@ const isRootPath = Astro.url.pathname === '/';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      // Set the theme before first paint: saved choice, else the OS setting.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <GoogleAnalytics />
     <SEO title={title || SITE.title} description={description} featuredImage={featuredImage} url={url} />

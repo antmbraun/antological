@@ -62,6 +62,25 @@
   --color-heading: #1a202c;
   --color-heading-black: black;
   --color-accent: #d1dce5;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-focus-ring: rgba(0, 91, 153, 0.2);
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23005b99' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-primary: #6cb6ff;
+  --color-text: #c9d1d9;
+  --color-text-light: #9aa5b4;
+  --color-heading: #e6edf3;
+  --color-heading-black: #ffffff;
+  --color-accent: #2d3642;
+  --color-bg: #12161c;
+  --color-surface: #1a2029;
+  --color-focus-ring: rgba(108, 182, 255, 0.3);
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236cb6ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  color-scheme: dark;
 }
 
 /* HTML elements */
@@ -83,6 +102,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--fontSize-2);
   color: var(--color-text);
+  background-color: var(--color-bg);
 }
 
 footer {
@@ -256,6 +276,14 @@ a:focus {
     margin-right: auto;
   }
 
+  /* Comments sit in the text column, set off from the post nav. */
+  .comments {
+    max-width: var(--maxWidth-wrapper);
+    margin: var(--spacing-12) auto 0;
+    padding-top: var(--spacing-8);
+    border-top: 1px solid var(--color-accent);
+  }
+
   /* In blog posts, code blocks should be wider*/
   pre, table {
     max-width: var(--maxWidth-4xl);
@@ -270,6 +298,55 @@ a:focus {
 
 .global-header {
   margin-bottom: var(--spacing-12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+}
+
+.theme-toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: var(--color-text-light);
+  background: transparent;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.theme-toggle:focus {
+  outline: none;
+}
+
+.theme-toggle:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.theme-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Show the icon for the theme a click switches to. */
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
 }
 
 .main-heading {
@@ -357,9 +434,60 @@ figcaption {
   }
 }
 
-select {
-  outline: solid 1px var(--color-text);
-  padding: var(--spacing-1);
-  border-radius: 3px;
+/* Category filter */
+
+.tag-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  font-family: var(--font-heading);
+}
+
+.tag-filter label {
+  font-size: var(--fontSize-0);
+  font-weight: var(--fontWeight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-light);
+}
+
+.tag-filter select {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--font-heading);
+  font-size: var(--fontSize-1);
+  line-height: var(--lineHeight-normal);
+  color: var(--color-heading);
+  background-color: var(--color-surface);
+  background-image: var(--select-arrow);
+  background-repeat: no-repeat;
+  background-position: right var(--spacing-3) center;
+  background-size: 1.1em;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  padding: var(--spacing-2) var(--spacing-10) var(--spacing-2) var(--spacing-4);
+  min-width: 14rem;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(26, 32, 44, 0.06);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tag-filter select:hover {
+  border-color: var(--color-primary);
+}
+
+.tag-filter select:focus {
+  outline: none;
+}
+
+.tag-filter select:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.tag-filter select.has-value {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  font-weight: var(--fontWeight-bold);
 }
 
